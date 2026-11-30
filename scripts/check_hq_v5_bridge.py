@@ -4,6 +4,7 @@
 Source checks and Linux stub tests do NOT prove actual hardware decode or
 Android stream latency. Windows CI additionally builds the native patched EXE.
 """
+import json
 from pathlib import Path
 import re
 
@@ -52,7 +53,7 @@ assert 'MirroLeap.HQ.Core_v3_x64.zip' in read(".github/workflows/mirroleap-conti
 # Original user application MUST NOT be affected by a lab-only branch.
 conf=read("src-tauri/tauri.conf.json")
 command=read("src-tauri/src/commands.rs")
-assert '"version": "5.4.1"' in conf
+assert json.loads(conf)["version"] == json.loads(read("package.json"))["version"]
 assert 'const HQ_VERSION_MARKER:&str="MirroLeap HQ scrcpy5 raw-frame v3 (experimental)";' in command
 assert 'experimental_hq_selected' in command
 print("PASS: pinned scrcpy5 lab remains isolated, D3D11 refs bounded and v5 push result truthful")

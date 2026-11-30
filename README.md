@@ -27,7 +27,7 @@
 
 ## 其他下载和帮助
 
-- **下载文件示例（v5.4.1）**。免安装版 `MirroLeap_5.4.1_x64_Portable.zip`，EXE 安装版 `MirroLeap_5.4.1_x64-setup.exe`，MSI 安装版 `MirroLeap_5.4.1_x64_en-US.msi`。 [版本列表](https://github.com/slobys/MirroLeap/releases)
+- **下载文件示例（v5.4.2）**。免安装版 `MirroLeap_5.4.2_x64_Portable.zip`，EXE 安装版 `MirroLeap_5.4.2_x64-setup.exe`，MSI 安装版 `MirroLeap_5.4.2_x64_en-US.msi`。 [版本列表](https://github.com/slobys/MirroLeap/releases)
 - **打开软件**。需要 WebView2。安卓投屏提示缺少 scrcpy 时，按软件提示下载。 [安装恢复指南](INSTALL_RECOVERY_CN.md)
 - **画质和录屏**。安卓首页的「分辨率」包含旧版「场景预设」。scrcpy 原始录像记录安卓设备画面。 [画笔和演示工具](IMMERSIVE_CONTROLS_CN.md)
 - **日志和连接问题**。在「设置 → 工具与日志」查看日志。 [安全与隐私说明](SECURITY_CN.md) · [iPhone / iPad 投屏排查和组件说明](IOS_AIRPLAY_CN.md)

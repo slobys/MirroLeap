@@ -1,4 +1,4 @@
-# MirroLeap iOS AirPlay 投屏指南（v5.4.1 体验改进测试分支）
+# MirroLeap iPhone / iPad 投屏指南（v5.4.2）
 
 本版本保留原来的 Android scrcpy 投屏。在**主页同一张卡片**中直接启停独立 AirPlay 接收器、设置真机边框和画质，**没有中间说明弹窗**。启动后仅需在手机选择 AirPlay 目标，画面仍在接收器自己的 Windows 窗口中显示。
 

@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       ios_runtime_draft:
-        description: 'Draft release ID containing the verified v5.4.1 USB and AirPlay build inputs'
+        description: 'Draft release ID containing the verified v5.4.2 USB and AirPlay build inputs'
         required: false
         type: string
 
@@ -35,18 +35,18 @@ jobs:
           set -euo pipefail
           [[ "$DRAFT_ID" =~ ^[0-9]+$ ]]
           gh api "repos/$GH_REPO/releases/$DRAFT_ID" | jq -e --arg sha "$GITHUB_SHA" \
-            '.draft and .tag_name == "v5.4.1" and .target_commitish == $sha'
+            '.draft and .tag_name == "v5.4.2" and .target_commitish == $sha'
           mkdir ios-runtime
-          gh release download v5.4.1 --dir ios-runtime \
-            --pattern 'mirroleap-ios-usb-quicktime-final.zip' --pattern 'airplay-background.dll'
+          gh release download v5.4.2 --dir ios-runtime \
+            --pattern 'mirroleap-ios-diagnostics.zip' --pattern 'airplay-background.dll'
           cd ios-runtime
           sha256sum --check <<'CHECKSUMS'
-          e59a943ceb5de32933301fe5a81421164ec8f307d722836368056087183e4d80  mirroleap-ios-usb-quicktime-final.zip
+          f033a68d238bf78abc3ebfab266860bd5aac1c9befcfaff985be1964e22fea01  mirroleap-ios-diagnostics.zip
           d2d9735f398f015df9b0618c895611166480a073085b59ef38de7a13ab3d2bb0  airplay-background.dll
           CHECKSUMS
       - uses: actions/upload-artifact@v4
         with:
-          name: MirroLeap-iOS-v5.4.1-runtime
+          name: MirroLeap-iOS-v5.4.2-runtime
           path: ios-runtime/*
           if-no-files-found: error
 
@@ -118,14 +118,14 @@ jobs:
       - uses: actions/download-artifact@v4
         if: ${{ needs.prepare-ios-runtime.result == 'success' }}
         with:
-          name: MirroLeap-iOS-v5.4.1-runtime
+          name: MirroLeap-iOS-v5.4.2-runtime
           path: ${{ runner.temp }}/mirroleap-ios-runtime
       - name: Embed the verified iOS runtimes in both Windows builds
         if: ${{ needs.prepare-ios-runtime.result == 'success' }}
         shell: pwsh
         run: |
           $runtime = Join-Path $env:RUNNER_TEMP 'mirroleap-ios-runtime'
-          "MIRROLEAP_IOS_USB_BUNDLE=$(Join-Path $runtime 'mirroleap-ios-usb-quicktime-final.zip')" >> $env:GITHUB_ENV
+          "MIRROLEAP_IOS_USB_BUNDLE=$(Join-Path $runtime 'mirroleap-ios-diagnostics.zip')" >> $env:GITHUB_ENV
           "MIRROLEAP_AIRPLAY_SDL_ADAPTER=$(Join-Path $runtime 'airplay-background.dll')" >> $env:GITHUB_ENV
       - name: Real Edge dashboard geometry (idle, running and core-missing)
         run: node scripts/windows-dashboard-layout.mjs

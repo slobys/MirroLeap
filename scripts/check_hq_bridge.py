@@ -6,6 +6,7 @@ On Windows CI, Rust compiles/tests the live native IPC and GDI reference lens.
 """
 from __future__ import annotations
 
+import json
 import importlib.util
 import re
 from pathlib import Path
@@ -184,7 +185,7 @@ assert 'onHqToggle' not in read('src/components/DecoderPerformance.tsx')
 assert '"hq-preview-core/scrcpy-hq-bin"' not in mirroleap_config
 assert '"productName": "MirroLeap"' in mirroleap_config
 assert '"identifier": "com.kb.scrcpy-gui-v3"' in mirroleap_config
-assert '"version": "5.4.1"' in mirroleap_config
+assert json.loads(mirroleap_config)["version"] == json.loads(read("package.json"))["version"]
 assert 'write-updater-manifest.mjs' in workflow
 assert 'MirroLeap_${version}_x64-setup.exe' in workflow
 assert 'MIRROLEAP_HQ_CORE_SHA256' in runtime

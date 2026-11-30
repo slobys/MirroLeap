@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """AirPlay optional-engine security and UX wiring regression checks."""
+import json
 from pathlib import Path
 root=Path(__file__).resolve().parents[1]
 native=(root/"src-tauri/src/ios_airplay.rs").read_text(encoding="utf-8")
@@ -40,8 +41,8 @@ assert "GPL-3.0" in ui and "DRM" in ui
 assert "scripts/check_ios_airplay.py" in workflow
 assert "scripts/check_ios_airplay.py" in release
 assert "'ios_airplay::tests'" in release
-assert '"version": "5.4.1"' in (root/"package.json").read_text()
-assert '"version": "5.4.1"' in (root/"src-tauri/tauri.conf.json").read_text()
+package_version = json.loads((root / "package.json").read_text(encoding="utf-8"))["version"]
+assert json.loads((root / "src-tauri/tauri.conf.json").read_text(encoding="utf-8"))["version"] == package_version
 assert "ios_airplay::ios_airplay_set_compact_mode" in lib
 assert "ios_airplay::ios_airplay_set_window_style" in lib
 assert "ios_airplay::ios_airplay_set_quality_tier" in lib
